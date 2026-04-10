@@ -23,7 +23,7 @@ const MobileNav = () => {
   }, [isOpen]);
 
   const featureLinks = [
-    // { title: "Resume Analyzer", href: "/ai-resume-analyzer", icon: Search },
+    { title: "Resume Analyzer", href: "/ai-resume-analyzer", icon: Search },
     { title: "Resume Builder", href: "/ai-resume-builder", icon: PenTool },
     { title: "Job Matcher", href: "/job-matcher", icon: Rocket },
     { title: "Resume vs Job", href: "/resume-job-analysis", icon: Layout },
