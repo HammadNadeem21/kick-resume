@@ -134,11 +134,11 @@ export const options: NextAuthOptions = {
         let existingUser = await User.findOne({ email });
 
         if (!existingUser) {
-          // ✅ Create new user with 20 credits
+          // ✅ Create new user with 25 credits
           existingUser = await User.create({
             email,
             name,
-            credits: 20,
+            credits: 25,
           });
         }
 

@@ -265,19 +265,19 @@ export function NavigationMenuDemo() {
         </NavigationMenuItem> */}
 
         {/* Pricing */}
-        <NavigationMenuItem>
+        {/* <NavigationMenuItem>
           <Link
             href="/"
             className="text-lg text-myWhite hover:text-myMidblue font-semibold"
           >
-            {/* <NavigationMenuLink
+             <NavigationMenuLink
               className={`${navigationMenuTriggerStyle()} text-[18px]`}
             >
               Ai Resume Analyzer
-            </NavigationMenuLink> */}
+            </NavigationMenuLink> 
             Ai Resume Analyzer
           </Link>
-        </NavigationMenuItem>
+        </NavigationMenuItem> */}
 
         <NavigationMenuItem>
           <Link
