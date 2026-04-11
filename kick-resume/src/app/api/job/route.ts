@@ -5,22 +5,28 @@ const genAi = new GoogleGenerativeAI(process.env.GEMINI_API_KEY2!);
 
 export async function POST(request: NextRequest) {
   try {
-    const { userName, jobDescription } = await request.json();
+    const { userName, jobDescription, existingResume } = await request.json();
 
     const model = genAi.getGenerativeModel({ model: "gemini-flash-latest" });
 
+    const resumeContext = existingResume 
+      ? `IMPORTANT: Base your output completely on this user's existing resume data: ${JSON.stringify(existingResume)}. DO NOT invent new companies or degrees. Your goal is to rewrite their Summary, Skills section, and Experience descriptions so they better align with the Job Description.`
+      : `Generate a realistic resume from scratch using realistic titles and responsibilities.`;
+
     const fullPrompt = `
     
-    Generate a professional resume based on the following user information.
+    Generate a professional resume for a user application.
 
     User Name: {${userName}}
 
     Job Description: {${jobDescription}}
 
+    ${resumeContext}
+
     The resume should include the following sections:
     1. Summary
     2. Skills
-    3. Experience (at least 2 roles with realistic titles and responsibilities)
+    3. Experience
     4. Education
     5. Projects (related to the job role)
     6. Certifications (optional)

@@ -502,6 +502,17 @@ const AiPromptPage = () => {
     }
     setIsTemplateLoading(true);
     setIsChatLoading(true);
+
+    const savedResumeContext = localStorage.getItem("kickSavedResumeJSON");
+    let existingResume = null;
+    if (savedResumeContext) {
+      try {
+        existingResume = JSON.parse(savedResumeContext);
+      } catch (e) {
+        console.error("Failed to parse saved resume context", e);
+      }
+    }
+
     try {
       const res = await fetch("/api/job", {
         method: "POST",
@@ -509,6 +520,7 @@ const AiPromptPage = () => {
         body: JSON.stringify({
           userName,
           jobDescription,
+          existingResume,
         }),
       });
 

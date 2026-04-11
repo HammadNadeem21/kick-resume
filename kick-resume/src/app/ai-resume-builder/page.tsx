@@ -533,6 +533,13 @@ const AiPromptPage = () => {
     setHasRenderedTemplate,
   ]);
 
+  useEffect(() => {
+    // If the resume has data, save it so the Job Matcher can use it!
+    if (parsedData && Object.keys(parsedData).length > 0) {
+      localStorage.setItem("kickSavedResumeJSON", JSON.stringify(parsedData));
+    }
+  }, [parsedData]);
+
 
 
   // List Change
