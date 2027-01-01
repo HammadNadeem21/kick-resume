@@ -68,7 +68,7 @@ export async function POST(request: NextRequest, response: NextResponse) {
             baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
         });
 
-        const model = new OpenAIChatCompletionsModel(openai, "models/gemini-flash-latest");
+        const model = new OpenAIChatCompletionsModel(openai, "gemini-3.5-flash-lite");
 
         const agent = new Agent({
             name: "ResumeJobAnalysisAgent",

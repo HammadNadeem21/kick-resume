@@ -37,7 +37,7 @@ export async function POST(request: NextRequest, response: NextResponse) {
             baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
         });
 
-        const model = new OpenAIChatCompletionsModel(openai, "models/gemini-flash-latest");
+        const model = new OpenAIChatCompletionsModel(openai, "gemini-3.5-flash-lite");
 
         const formData = await request.formData();
         const file = formData.get("resume") as File | null;

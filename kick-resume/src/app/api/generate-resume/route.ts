@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   try {
     const { prompt, existingResume } = await request.json();
     // console.log("Prompt received:", prompt);
-    const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
     const result = await model.generateContent(`
  You are a resume extraction AI. Read the prompt below and extract the following fields in **valid JSON format**.
 

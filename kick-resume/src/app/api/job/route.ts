@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   try {
     const { userName, jobDescription, existingResume } = await request.json();
 
-    const model = genAi.getGenerativeModel({ model: "gemini-flash-latest" });
+    const model = genAi.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
     const resumeContext = existingResume 
       ? `IMPORTANT: Base your output completely on this user's existing resume data: ${JSON.stringify(existingResume)}. DO NOT invent new companies or degrees. Your goal is to rewrite their Summary, Skills section, and Experience descriptions so they better align with the Job Description.`
